@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Collocations Oral Trainer (B1 → B2+)</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
+      color: #fff;
+      padding: 20px 20px 24px;
+      box-shadow: 0 4px 16px rgba(49, 46, 129, 0.2);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      font-size: 0.88rem;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    /* Audio Controls Bar */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: 10px;
+      backdrop-filter: blur(6px);
+      font-size: 0.85rem;
+    }
+    .audio-bar label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .audio-bar select {
+      background: rgba(255,255,255,0.95);
+      color: var(--text);
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.82rem;
+      max-width: 190px;
+      cursor: pointer;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      max-width: 1100px;
+      margin: 14px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255,255,255,0.22);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #34d399;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Filter Bar */
+    .filter-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .filter-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 210px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
+
+    .status-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      background: #f1f5f9;
+      border: 1px solid transparent;
+      color: #334155;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { background: #e2e8f0; }
+    .chip.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #c7d2fe;
+      font-weight: 600;
+    }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Study Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .study-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, border-color 0.2s;
+      position: relative;
+    }
+    .study-card.mastered {
+      border-left: 5px solid var(--success);
+      background: #fcfffd;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .cat-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .master-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .master-btn.is-mastered {
+      background: var(--success-bg);
+      color: #047857;
+      border-color: #a7f3d0;
+      font-weight: 600;
+    }
+
+    .phrase-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .phrase-zh {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .example-box {
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.96rem;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+    .highlight {
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .wrong-box {
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+    .note-box {
+      background: var(--warning-bg);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.83rem;
+      margin-bottom: 10px;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft { background: var(--primary-light); color: var(--primary); }
+    .btn-soft:hover { background: #e0e7ff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #059669; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+
+    /* Flashcard Mode */
+    .fc-container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .fc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .fc-scene {
+      perspective: 1200px;
+      height: 360px;
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+    .fc-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .fc-card.is-flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-color: #c7d2fe;
+    }
+    .fc-label {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .fc-counter {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .fc-prompt-main {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .fc-prompt-sub {
+      font-size: 1.05rem;
+      color: #334155;
+      max-width: 540px;
+    }
+    .fc-hint {
+      position: absolute;
+      bottom: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .fc-controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 0.75rem;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    /* Quiz Mode */
+    .quiz-container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .quiz-stats {
+      display: flex;
+      gap: 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .quiz-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-question {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 12px 0 8px;
+      line-height: 1.55;
+    }
+    .blank-pill {
+      display: inline-block;
+      min-width: 110px;
+      border-bottom: 3px solid var(--primary);
+      color: var(--primary);
+      text-align: center;
+      padding: 0 8px;
+      font-weight: 700;
+    }
+    .quiz-zh {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .options-list { grid-template-columns: 1fr; }
+      .fc-scene { height: 410px; }
+    }
+    .opt-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #065f46;
+    }
+    .opt-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #991b1b;
+    }
+    .quiz-feedback {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--success-bg); border: 1px solid #a7f3d0; color: #065f46; }
+    .quiz-feedback.err { background: var(--danger-bg); border: 1px solid #fecaca; color: #991b1b; }
+
+    /* Guide View */
+    .guide-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .guide-card h2 { font-size: 1.2rem; margin-bottom: 10px; color: var(--primary); }
+    .guide-card ul { padding-left: 20px; }
+    .guide-card li { margin-bottom: 8px; color: #334155; }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>🗣️ English Collocations Oral Trainer</h1>
+      <p>實用英文魔句互動訓練營 • Bridge B2 Passive to B2+ Active Speaking</p>
+    </div>
+
+    <div class="audio-bar">
+      <label>
+        🎙️ Voice:
+        <select id="voiceSelect"><option>Loading voices...</option></select>
+      </label>
+      <label>
+        ⚡ Speed:
+        <select id="speedSelect">
+          <option value="0.75">0.75x (Shadowing)</option>
+          <option value="0.9">0.9x (Clear)</option>
+          <option value="1" selected>1.0x (Natural)</option>
+          <option value="1.15">1.15x (Fast)</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <span id="progressText">Mastered: 0 / 0 (0%)</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;" onclick="resetProgress()">Reset</button>
+  </div>
+</header>
+
+<main>
+  <!-- Main Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('study', this)">📖 Study & Shadow</button>
+    <button class="tab-btn" onclick="switchTab('flashcards', this)">🗂️ Oral Flashcards</button>
+    <button class="tab-btn" onclick="switchTab('quiz', this)">✍️ Interactive Tests</button>
+    <button class="tab-btn" onclick="switchTab('guide', this)">🎯 B1 → B2 Speaking Guide</button>
+  </div>
+
+  <!-- Shared Category & Filter Panel -->
+  <div class="filter-panel" id="filterPanel">
+    <div class="filter-top">
+      <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search English phrase, sentence, or Chinese meaning..." oninput="applyFilters()" />
+      <div class="status-filters">
+        <button class="chip active" data-status="all" onclick="setStatusFilter('all', this)">All</button>
+        <button class="chip" data-status="unmastered" onclick="setStatusFilter('unmastered', this)">Need Practice</button>
+        <button class="chip" data-status="mastered" onclick="setStatusFilter('mastered', this)">Mastered ✓</button>
+        <button class="chip" data-status="pitfalls" onclick="setStatusFilter('pitfalls', this)">⚠️ Pitfalls Only</button>
+      </div>
+    </div>
+    <div class="cat-pills" id="catPills"></div>
+  </div>
+
+  <!-- VIEW 1: STUDY -->
+  <section id="view-study" class="view active">
+    <div id="studyGrid" class="cards-grid"></div>
+  </section>
+
+  <!-- VIEW 2: FLASHCARDS -->
+  <section id="view-flashcards" class="view">
+    <div class="fc-container">
+      <div class="fc-toolbar">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <label style="font-size:0.86rem;font-weight:600;">Mode:
+            <select id="fcMode" onchange="renderFlashcard()" style="padding:5px 8px;border-radius:6px;border:1px solid var(--border);margin-left:4px;">
+              <option value="zh2en">Chinese → Say English (Oral Production)</option>
+              <option value="cloze">Cloze Sentence → Complete Out Loud</option>
+              <option value="en2zh">English → Recall Meaning</option>
+            </select>
+          </label>
+          <label style="font-size:0.85rem;display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="autoSpeakFlip" checked /> Auto-play audio on flip
+          </label>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="shuffleFlashcards()">🔀 Shuffle</button>
+      </div>
+
+      <div id="fcEmpty" class="empty-state" style="display:none;">
+        No cards match the current filter. Try selecting "All" categories or status!
+      </div>
+
+      <div id="fcArea">
+        <div class="fc-scene" onclick="flipFlashcard()">
+          <div class="fc-card" id="fcCard">
+            <div class="fc-face fc-front">
+              <span class="fc-label" id="fcFrontCat">Category</span>
+              <span class="fc-counter" id="fcFrontCounter">1 / 10</span>
+              <div class="fc-prompt-main" id="fcFrontMain">Prompt</div>
+              <div class="fc-prompt-sub" id="fcFrontSub"></div>
+              <div class="fc-hint">Say it aloud first, then click or press <span class="kbd">Space</span> to flip</div>
+            </div>
+            <div class="fc-face fc-back">
+              <span class="fc-label" id="fcBackCat">Answer</span>
+              <span class="fc-counter" id="fcBackCounter">1 / 10</span>
+              <div class="fc-prompt-main" id="fcBackMain" style="color:var(--primary);">Collocation</div>
+              <div class="fc-prompt-sub" id="fcBackEx" style="margin-bottom:10px;">Example sentence</div>
+              <div id="fcBackExtra" style="font-size:0.85rem;max-width:520px;"></div>
+              <div style="margin-top:14px;display:flex;gap:8px;" onclick="event.stopPropagation()">
+                <button class="btn btn-soft btn-sm" onclick="speakCurrentCard('phrase')">🔊 Phrase</button>
+                <button class="btn btn-primary btn-sm" onclick="speakCurrentCard('ex')">🔊 Full Sentence</button>
+                <button class="btn btn-outline btn-sm" onclick="speakCurrentCard('slow')">🐢 Slow (0.75x)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="btn btn-outline" onclick="prevFlashcard()">⬅️ Prev</button>
+          <button class="btn btn-soft" onclick="flipFlashcard()">🔄 Flip (<span class="kbd">Space</span>)</button>
+          <button class="btn btn-success" id="fcMasterBtn" onclick="toggleCurrentCardMastered()">✓ Mark Mastered</button>
+          <button class="btn btn-outline" onclick="nextFlashcard()">Next ➡️</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: QUIZ -->
+  <section id="view-quiz" class="view">
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <label style="font-size:0.88rem;font-weight:600;">Test Type:
+            <select id="quizType" onchange="startNewQuizQuestion()" style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);margin-left:4px;">
+              <option value="cloze">Collocation Cloze (填空配對)</option>
+              <option value="pitfall">Pitfall Buster (中式英文/正式與口語抓錯)</option>
+              <option value="listening">Listening Cloze (聽力填空 — 強化口語反應)</option>
+            </select>
+          </label>
+        </div>
+        <div class="quiz-stats">
+          <span style="color:var(--success);">✓ Score: <span id="qScore">0</span>/<span id="qTotal">0</span></span>
+          <span style="color:var(--warning);">🔥 Streak: <span id="qStreak">0</span></span>
+        </div>
+      </div>
+
+      <div id="quizBox" class="quiz-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="cat-badge" id="qCat">Category</span>
+          <button class="btn btn-soft btn-sm" id="qAudioBtn" onclick="playQuizAudio()">🔊 Listen to Sentence</button>
+        </div>
+        <div class="quiz-question" id="qQuestion">Loading question...</div>
+        <div class="quiz-zh" id="qZh"></div>
+        <div class="options-list" id="qOptions"></div>
+
+        <div class="quiz-feedback" id="qFeedback">
+          <div id="qFeedbackText" style="font-weight:600;margin-bottom:6px;"></div>
+          <div id="qFeedbackDetail" style="font-size:0.9rem;"></div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-soft btn-sm" onclick="playQuizAudio(false)">🔊 Replay Full Sentence</button>
+            <button class="btn btn-primary btn-sm" onclick="startNewQuizQuestion()">Next Question ➡️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: SPEAKING GUIDE -->
+  <section id="view-guide" class="view">
+    <div class="guide-card">
+      <h2>🎯 How to Turn B2 Passive Knowledge into B2+ Spoken Fluency</h2>
+      <p style="margin-bottom:12px;color:#334155;">Since your reading/listening is already around B2, you probably <em>recognize</em> 80% of these collocations—yet when speaking, your brain defaults to safe B1 verbs like <strong>get, very, good, bad, big</strong>. Here is a 15-minute daily protocol using this webpage:</p>
+      <ul>
+        <li><strong>Step 1 — Chunking & Shadowing (5 mins in Study Tab):</strong> Pick <strong>1 category per day</strong> (about 10–12 items). Click <strong>🐢 Slow</strong> once, then <strong>🔊 Sentence</strong> twice. Repeat out loud immediately mimicking the speaker's rhythm and stress—never just read silently!</li>
+        <li><strong>Step 2 — Active Oral Retrieval (5 mins in Flashcards Tab):</strong> Switch Flashcards to <strong>"Chinese → Say English"</strong> or <strong>"Cloze Sentence"</strong>. Force yourself to speak a <em>full sentence out loud</em> before pressing Space. If you hesitate for more than 3 seconds, don't mark it Mastered yet.</li>
+        <li><strong>Step 3 — Kill Chinglish Reflexes (5 mins in Tests Tab):</strong> Run the <strong>Pitfall Buster</strong> and <strong>Listening Cloze</strong> tests. Hearing the rhythm of natural collocations (like <em>deep dissatisfaction</em>, <em>have a heart attack</em>, <em>make progress with</em>) trains your ear so wrong combinations sound unnatural.</li>
+        <li><strong>Step 4 — The 30-Second Personalization Drill:</strong> After finishing a topic (e.g., <em>Job & Career</em> or <em>Health</em>), pick 3 collocations and improvise a 30-second voice memo about your own life using them. Personal context locks phrases into long-term spoken memory.</li>
+      </ul>
+    </div>
+    <div class="guide-card">
+      <h2>✨ Pedagogical Fixes Applied to Your Original PDF</h2>
+      <p style="color:#334155;font-size:0.92rem;">A few example sentences in the original slides contained minor grammar slips (such as <em>"Take advantage in Taipei"</em>, <em>"You'll sorry big time"</em>, <em>"more time for cultivate"</em>, <em>"qualifies the race"</em>, and <em>"He's is a nasty piece of work"</em>). All examples in this app have been polished into natural, accurate English so your spoken output stays clean and idiomatic.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+// ============================================================
+// COMPREHENSIVE DATASET (All 72 Pages of PDF, Proofread & Clean)
+// ============================================================
+const DATA = [
+  // 1. Spoken vs Formal (p. 3)
+  { id: 1, cat: "Spoken vs Formal", phrase: "get off (vs. alight from)", zh: "下車（口語 vs 正式）", ex: "Passengers must not get off the bus while it is in motion.", target: "get off", wrong: "Formal written: alight from the bus whilst it is in motion", note: "Daily speech uses phrasal verbs like 'get off'; legal/official signs use 'alight from'." },
+  { id: 2, cat: "Spoken vs Formal", phrase: "get off a bicycle (vs. dismount)", zh: "下腳踏車（口語 vs 正式）", ex: "Cyclists must get off their bicycles here.", target: "get off", wrong: "Formal sign: Cyclists must dismount here", note: "Use 'get off' in conversation; 'dismount' appears on signs." },
+  { id: 3, cat: "Spoken vs Formal", phrase: "go onto someone's land without permission", zh: "私闖民宅會被告（口語 vs 正式）", ex: "People who go onto someone's land without permission will be taken to court.", target: "go onto someone's land without permission", wrong: "Formal legal sign: Trespassers will be prosecuted", note: "In everyday speech, explaining clearly sounds much more natural than legalese." },
+  { id: 4, cat: "Spoken vs Formal", phrase: "throw away (vs. dispose of)", zh: "丟棄（口語 vs 正式）", ex: "Please throw away unwanted items in the trash bin provided.", target: "throw away", wrong: "Formal sign: Please dispose of unwanted items in the receptacle provided", note: "Use 'throw away' and 'bin/trash can' when speaking." },
+
+  // 2. Make (p. 4-5)
+  { id: 5, cat: "Make", phrase: "make arrangements for", zh: "為…做安排", ex: "Mr. Wang will make arrangements for those with special needs.", target: "make arrangements", wrong: "do arrangements" },
+  { id: 6, cat: "Make", phrase: "make a change / changes", zh: "做出改變", ex: "The new CEO is planning to make some changes this year.", target: "make some changes", wrong: "do some changes" },
+  { id: 7, cat: "Make", phrase: "make a choice", zh: "做選擇", ex: "Jack had to make a choice between his career and family.", target: "make a choice", wrong: "do a choice" },
+  { id: 8, cat: "Make", phrase: "make a comment / comments", zh: "發表評論", ex: "These students refuse to make any comments on the talk.", target: "make any comments", wrong: "say comments" },
+  { id: 9, cat: "Make", phrase: "make a contribution to", zh: "對…做出貢獻", ex: "By organizing a team to help her disabled neighbors, Jackie has made a useful contribution to her community.", target: "made a useful contribution", wrong: "done a contribution" },
+  { id: 10, cat: "Make", phrase: "make a decision", zh: "做決定", ex: "We need to make a decision before his arrival tomorrow night.", target: "make a decision", wrong: "do a decision" },
+  { id: 11, cat: "Make", phrase: "make an effort with", zh: "在…上付出努力", ex: "Sandy is really making an effort with her English this semester.", target: "making an effort with", note: "Notice the preposition: make an effort WITH something." },
+  { id: 12, cat: "Make", phrase: "make an excuse", zh: "找藉口", ex: "I don't feel like going to work today. I'll need to make an excuse and stay at home.", target: "make an excuse", wrong: "find an excuse (less natural in this context)" },
+  { id: 13, cat: "Make", phrase: "make friends", zh: "交朋友", ex: "My brother Jason is very good at making friends.", target: "making friends", wrong: "getting friends / finding friends" },
+  { id: 14, cat: "Make", phrase: "make an improvement", zh: "做出改善", ex: "The new mayor is keen on making an improvement for his city.", target: "making an improvement" },
+  { id: 15, cat: "Make", phrase: "make a mistake", zh: "犯錯", ex: "I made a mistake by sending the email to the wrong recipients.", target: "made a mistake", wrong: "did a mistake" },
+  { id: 16, cat: "Make", phrase: "make a phone call", zh: "打電話", ex: "I've got to make some phone calls before I head back to the office this afternoon.", target: "make some phone calls", wrong: "do a phone call" },
+  { id: 17, cat: "Make", phrase: "make progress with", zh: "在…方面有進步", ex: "David is making progress with all his schoolwork.", target: "making progress with", wrong: "doing progress" },
+
+  // 3. Do (p. 6)
+  { id: 18, cat: "Do", phrase: "do one's best", zh: "盡全力", ex: "We need to do our best and ace the upcoming exam.", target: "do our best", wrong: "make our best" },
+  { id: 19, cat: "Do", phrase: "do damage to", zh: "對…造成損害", ex: "The storm did some damage to our village.", target: "did some damage", wrong: "made some damage" },
+  { id: 20, cat: "Do", phrase: "do an experiment", zh: "做實驗", ex: "Professor Jenkins is doing an experiment with some brilliant graduate students.", target: "doing an experiment", wrong: "making an experiment" },
+  { id: 21, cat: "Do", phrase: "do exercises / do exercise", zh: "做練習題(複數) / 做運動(不可數)", ex: "I am doing some exercises on collocations to improve my English oral skills.", target: "doing some exercises", note: "exercises (plural) = 習題; exercise (uncountable) = 運動 (e.g., do exercise daily)." },
+  { id: 22, cat: "Do", phrase: "do someone a favor", zh: "幫某人一個忙", ex: "Would you do me a favor by running to the post office right now?", target: "do me a favor", wrong: "make me a favor" },
+  { id: 23, cat: "Do", phrase: "do more harm than good", zh: "弊大於利", ex: "Relocating at this moment may do more harm than good.", target: "do more harm than good" },
+  { id: 24, cat: "Do", phrase: "do someone good", zh: "對某人有好處", ex: "Receiving proper treatment will do you good.", target: "do you good" },
+  { id: 25, cat: "Do", phrase: "do one's hair", zh: "整理頭髮／做造型", ex: "I have to do my hair after I get off work.", target: "do my hair", wrong: "make my hair" },
+  { id: 26, cat: "Do", phrase: "do one's homework", zh: "寫作業", ex: "I need to do my homework straight after school because I want to go to bed early tonight.", target: "do my homework", wrong: "make my homework" },
+  { id: 27, cat: "Do", phrase: "do the washing / ironing", zh: "洗衣服／燙衣服", ex: "I will do the washing if you do the ironing.", target: "do the washing", note: "Also: do the shopping / take someone shopping." },
+  { id: 28, cat: "Do", phrase: "do some work", zh: "做些工作", ex: "We need to do some work on our project tonight because it is due next week.", target: "do some work", wrong: "make some work" },
+
+  // 4. Have & Get Pitfalls (p. 7-9)
+  { id: 29, cat: "Have (vs Get)", phrase: "have / suffer a heart attack", zh: "心臟病發作", ex: "My father had a heart attack last year, but he is recovering well.", target: "had a heart attack", wrong: "got a heart attack" },
+  { id: 30, cat: "Have (vs Get)", phrase: "have a child / have a baby", zh: "生孩子", ex: "If I have a child of my own one day, I'll do the best I can to be a good parent.", target: "have a child", wrong: "get a child / get a baby" },
+  { id: 31, cat: "Have (vs Get)", phrase: "go crazy", zh: "快瘋了", ex: "I was going crazy with all the noise they made next door.", target: "going crazy", wrong: "getting crazy" },
+  { id: 32, cat: "Have (vs Get)", phrase: "have an accident", zh: "發生意外", ex: "My uncle had an accident last night, but he's OK now.", target: "had an accident", wrong: "got an accident / made an accident" },
+  { id: 33, cat: "Have (vs Get)", phrase: "have an argument about", zh: "為了…起爭執", ex: "We had an argument about where to celebrate our first wedding anniversary.", target: "had an argument", wrong: "made an argument" },
+  { id: 34, cat: "Have (vs Get)", phrase: "have a break", zh: "休息一下", ex: "Let's have a break when you finish the test.", target: "have a break", note: "You can also say 'take a break', but not 'make/get a break'." },
+  { id: 35, cat: "Have (vs Get)", phrase: "have a conversation / chat", zh: "聊天／對話", ex: "I hope we will have time to have a chat after the interview.", target: "have a chat", wrong: "make a chat" },
+  { id: 36, cat: "Have (vs Get)", phrase: "have difficulty + V-ing", zh: "做…有困難", ex: "These students had difficulty solving those math problems.", target: "had difficulty solving", wrong: "got difficulty to solve" },
+  { id: 37, cat: "Have (vs Get)", phrase: "have a dream / nightmare", zh: "做夢／做惡夢", ex: "I had a nightmare last night and woke up sweating.", target: "had a nightmare", wrong: "made a dream / got a nightmare" },
+  { id: 38, cat: "Have (vs Get)", phrase: "have an experience", zh: "有某種經歷", ex: "I had a terrible experience at the mall the other day.", target: "had a terrible experience", wrong: "got a terrible experience" },
+  { id: 39, cat: "Have (vs Get)", phrase: "have a feeling", zh: "有一種預感／感覺", ex: "I had a feeling that something was wrong, but no one would tell me the truth.", target: "had a feeling", note: "Singular 'a feeling' = 預感/感覺." },
+  { id: 40, cat: "Have (vs Get)", phrase: "have feelings for", zh: "對某人有感情／好感", ex: "I have had feelings for you for a long time.", target: "had feelings for", note: "Plural 'feelings' = 感情/愛慕之情." },
+  { id: 41, cat: "Have (vs Get)", phrase: "have fun / a good time", zh: "玩得開心", ex: "We had a good time watching the show last night.", target: "had a good time", wrong: "got fun / made fun (making fun = 嘲笑)" },
+  { id: 42, cat: "Have (vs Get)", phrase: "have a look at", zh: "看一看", ex: "I need to have a look at what you have been working on.", target: "have a look at", wrong: "get a look at" },
+  { id: 43, cat: "Have (vs Get)", phrase: "have a party", zh: "辦派對", ex: "We will have a party at the end of the term.", target: "have a party", wrong: "make a party" },
+  { id: 44, cat: "Have (vs Get)", phrase: "have problems with", zh: "在…上有問題", ex: "Ask your tutor if you have problems with the test.", target: "have problems", wrong: "get problems" },
+  { id: 45, cat: "Have (vs Get)", phrase: "have a try / have a go", zh: "試試看", ex: "I'll explain what to do and then you can have a go.", target: "have a go", note: "'Have a go' is very natural conversational English (especially UK/Commonwealth)." },
+
+  // 5. Take & Pay (p. 10-11)
+  { id: 46, cat: "Take & Pay", phrase: "take a holiday / take a trip", zh: "去度假／去旅行", ex: "I'm so glad we decided to take a holiday here on this beautiful island.", target: "take a holiday" },
+  { id: 47, cat: "Take & Pay", phrase: "take a train / bus", zh: "搭火車／公車", ex: "If you want to get there, you need to first take a train to the village and then take a bus.", target: "take a train" },
+  { id: 48, cat: "Take & Pay", phrase: "take a liking to", zh: "開始喜歡上…", ex: "We rode through various villages and got off when we saw one that we took a liking to.", target: "took a liking to" },
+  { id: 49, cat: "Take & Pay", phrase: "take a risk", zh: "冒險", ex: "Of course, we knew we were taking a risk as we didn't know what we'd find there.", target: "taking a risk", wrong: "making a risk" },
+  { id: 50, cat: "Take & Pay", phrase: "take an interest in", zh: "對…產生興趣", ex: "Some of the locals took an interest in us and showed us some great places.", target: "took an interest in" },
+  { id: 51, cat: "Take & Pay", phrase: "take a chance / seek greener pastures", zh: "冒險試試看／尋找更好的機會", ex: "If I were you, I'd take a chance, quit that job, and seek greener pastures.", target: "take a chance" },
+  { id: 52, cat: "Take & Pay", phrase: "take a dislike to", zh: "開始討厭某人", ex: "There is no point in staying somewhere where the boss has taken a dislike to you.", target: "taken a dislike to" },
+  { id: 53, cat: "Take & Pay", phrase: "take advantage of", zh: "善用／利用", ex: "Take advantage of the job market in Taipei—there are always plenty of openings here.", target: "Take advantage of", wrong: "Take advantage in" },
+  { id: 54, cat: "Take & Pay", phrase: "take action", zh: "採取行動", ex: "You should take action now and stop whining.", target: "take action", wrong: "do action" },
+  { id: 55, cat: "Take & Pay", phrase: "pay attention to", zh: "專心注意", ex: "I find it hard to pay attention to the teacher whenever she starts talking.", target: "pay attention to" },
+  { id: 56, cat: "Take & Pay", phrase: "pay someone a compliment", zh: "稱讚某人", ex: "I was trying to pay her a compliment by mentioning her mother, but she misunderstood.", target: "pay her a compliment", wrong: "say a compliment" },
+  { id: 57, cat: "Take & Pay", phrase: "pay one's last respects", zh: "致上最後的敬意（弔唁）", ex: "At a funeral, people pay their last respects to the deceased.", target: "pay their last respects", note: "Always plural: respects." },
+  { id: 58, cat: "Take & Pay", phrase: "pay tribute to", zh: "向…致敬／表揚", ex: "When Professor Smith retired, one of his students made a speech paying tribute to all he had done.", target: "paying tribute to" },
+
+  // 6. Gain / Win / Achieve (p. 12)
+  { id: 59, cat: "Gain / Win / Achieve", phrase: "gain power / control / access / popularity", zh: "獲得權力／控制權／人氣（抽象名詞）", ex: "What is the best way to gain power, control, and popularity in society today?", target: "gain power, control, and popularity" },
+  { id: 60, cat: "Gain / Win / Achieve", phrase: "gain reputation / publicity / recognition", zh: "贏得聲譽／曝光度／認可", ex: "His books soon gained recognition thanks to a public appearance he made last month.", target: "gained recognition" },
+  { id: 61, cat: "Gain / Win / Achieve", phrase: "win a medal / award / election", zh: "贏得獎牌／獎項／選舉", ex: "He won a medal in the Olympic Games, and his party later won the General Election.", target: "won a medal" },
+  { id: 62, cat: "Gain / Win / Achieve", phrase: "earn a salary / earn money", zh: "賺取薪水／賺錢", ex: "I find it difficult to earn a high salary in this economy.", target: "earn a high salary", wrong: "win a salary" },
+  { id: 63, cat: "Gain / Win / Achieve", phrase: "make a profit", zh: "獲利／賺取利潤", ex: "His firm did really well and made a profit last year.", target: "made a profit", wrong: "did a profit" },
+  { id: 64, cat: "Gain / Win / Achieve", phrase: "achieve success / goals", zh: "達成成功／實現目標", ex: "With clear planning and hard work, it is easier to achieve your goals.", target: "achieve your goals" },
+  { id: 65, cat: "Gain / Win / Achieve", phrase: "beat / defeat an opponent", zh: "擊敗對手（defeat較正式）", ex: "Jack won the match by beating his strongest opponent.", target: "beating his strongest opponent", wrong: "winning his opponent (win + match, beat + person)" },
+
+  // 7. Water & Weather (p. 14, 16)
+  { id: 66, cat: "Water & Weather", phrase: "ideas / conversation flow", zh: "靈感源源不絕／談話順暢", ex: "It was a very successful seminar—the ideas flowed effortlessly.", target: "the ideas flowed" },
+  { id: 67, cat: "Water & Weather", phrase: "in floods of tears / streaming down", zh: "淚流滿面／淚如雨下", ex: "Tears were streaming down her face, and the little girl was in floods of tears.", target: "in floods of tears" },
+  { id: 68, cat: "Water & Weather", phrase: "people pour / stream out of", zh: "人潮湧出（多且順暢）", ex: "People poured out of the hall at the end of the lecture.", target: "poured out of" },
+  { id: 69, cat: "Water & Weather", phrase: "people trickle into", zh: "人們稀稀落落／緩慢進入", ex: "People trickled into the concert hall before the big event started.", target: "trickled into" },
+  { id: 70, cat: "Water & Weather", phrase: "a stream of traffic / visitors", zh: "絡繹不絕的車流／訪客", ex: "There was a steady stream of traffic outside our building all night.", target: "stream of traffic" },
+  { id: 71, cat: "Water & Weather", phrase: "weather deteriorates / gets worse", zh: "天氣惡化（正式／口語）", ex: "Stay inside! The weather is likely to deteriorate later on today.", target: "deteriorate", note: "Spoken equivalent: 'get worse'." },
+  { id: 72, cat: "Water & Weather", phrase: "thick fog / patches of fog lift", zh: "濃霧／局部薄霧散去", ex: "There are patches of fog on the mountain trails, but they should lift by midday.", target: "patches of fog" },
+  { id: 73, cat: "Water & Weather", phrase: "strong sun / weak sun", zh: "烈日／微弱的陽光", ex: "You should avoid going to the beach at midday when the sun is strongest.", target: "the sun is strongest" },
+  { id: 74, cat: "Water & Weather", phrase: "heavy rain / driving rain", zh: "傾盆大雨／持續不斷的大雨", ex: "Road conditions in the mountains were difficult because of the heavy rain.", target: "heavy rain", wrong: "strong rain / big rain" },
+  { id: 75, cat: "Water & Weather", phrase: "crisp and fresh snow", zh: "清新乾淨的積雪", ex: "The snow was still crisp and fresh yesterday when I woke up.", target: "crisp and fresh" },
+  { id: 76, cat: "Water & Weather", phrase: "hard frost / light frost", zh: "嚴霜／薄霜", ex: "The forecast says there will be a hard frost tonight.", target: "hard frost", wrong: "weak frost / strong frost" },
+  { id: 77, cat: "Water & Weather", phrase: "the wind picks up / dies down", zh: "風勢加強／風勢減弱", ex: "The wind was light this morning, but it is picking up now and won't die down until midnight.", target: "picking up" },
+
+  // 8. Tourism & Scenery (p. 18)
+  { id: 78, cat: "Tourism", phrase: "uninterrupted views", zh: "無遮蔽的視野", ex: "You have uninterrupted views of the beach from this side of the room.", target: "uninterrupted views" },
+  { id: 79, cat: "Tourism", phrase: "a panoramic view", zh: "全景視野", ex: "From the top-floor restaurant, diners have a panoramic view of the city.", target: "a panoramic view" },
+  { id: 80, cat: "Tourism", phrase: "a spectacular view", zh: "壯麗絕美的景色", ex: "From the balcony, there is a spectacular view of the mountains.", target: "a spectacular view" },
+  { id: 81, cat: "Tourism", phrase: "admire / enjoy the view", zh: "欣賞風景", ex: "While heading north, we stopped for a few minutes to admire the view.", target: "admire the view" },
+  { id: 82, cat: "Tourism", phrase: "breathtaking scenery", zh: "令人屏息的美景", ex: "The area has some of the most breathtaking scenery, with mountains, cliffs, and lakes.", target: "breathtaking scenery" },
+  { id: 83, cat: "Tourism", phrase: "dominate the landscape", zh: "主導／佔據整體風景", ex: "Tall pine trees dominate the landscape for miles around.", target: "dominate the landscape" },
+  { id: 84, cat: "Tourism", phrase: "a beach stretches for miles", zh: "沙灘綿延數英里", ex: "A beautiful sandy beach stretches for miles along the coast.", target: "stretches for miles" },
+  { id: 85, cat: "Tourism", phrase: "a pristine beach", zh: "潔淨無瑕的原始沙灘", ex: "This vacation destination offers a pristine beach with crystal-clear water.", target: "a pristine beach" },
+  { id: 86, cat: "Tourism", phrase: "a secluded beach", zh: "隱密人少的沙灘", ex: "James took me to a secluded beach and proposed to me beneath the stars.", target: "a secluded beach" },
+  { id: 87, cat: "Tourism", phrase: "golden sands", zh: "金黃色沙灘", ex: "You can wander for miles along the golden sands at sunset.", target: "golden sands" },
+  { id: 88, cat: "Tourism", phrase: "tranquil countryside", zh: "寧靜祥和的鄉村", ex: "Tourists can quickly escape the hustle and bustle of the town to the tranquil countryside.", target: "tranquil countryside" },
+
+  // 9. Family & Friendship (p. 20, 25-26)
+  { id: 89, cat: "Family & Friends", phrase: "start a family", zh: "成家／開始生兒育女", ex: "My partner and I are hoping to start a family soon.", target: "start a family", wrong: "begin a family / get a family" },
+  { id: 90, cat: "Family & Friends", phrase: "expecting a baby", zh: "懷孕了", ex: "Have you heard the good news? Chloe is expecting a baby!", target: "expecting a baby", wrong: "waiting for a baby to come" },
+  { id: 91, cat: "Family & Friends", phrase: "the baby is due", zh: "預產期在…", ex: "Chloe's baby is due next week, so everything is ready at home.", target: "baby is due" },
+  { id: 92, cat: "Family & Friends", phrase: "a single parent / mother", zh: "單親家長／媽媽", ex: "It's hard being a single mother while working full time.", target: "a single mother" },
+  { id: 93, cat: "Family & Friends", phrase: "bring up / raise children", zh: "拉拔／養育孩子", ex: "Chloe had to bring up four young children on her own at the age of 25.", target: "bring up", note: "UK prefers 'bring up'; US commonly uses 'raise' (e.g., raise a family)." },
+  { id: 94, cat: "Family & Friends", phrase: "strike up a friendship", zh: "建立／開啟一段友誼", ex: "Jason struck up a friendship with a traveler he met on holiday.", target: "struck up a friendship" },
+  { id: 95, cat: "Family & Friends", phrase: "form a lasting friendship", zh: "建立長久的友誼", ex: "Jennifer formed a lasting friendship with the girl she sat next to in junior high school.", target: "formed a lasting friendship" },
+  { id: 96, cat: "Family & Friends", phrase: "cement / spoil a friendship", zh: "鞏固／破壞一段友誼", ex: "Spending several weeks on holiday together has really cemented their friendship.", target: "cemented their friendship", note: "Opposite: 'The argument spoiled their friendship.'" },
+  { id: 97, cat: "Family & Friends", phrase: "mutual friends", zh: "共同朋友", ex: "I heard about the wedding from one of our mutual friends.", target: "mutual friends" },
+  { id: 98, cat: "Family & Friends", phrase: "a casual acquaintance", zh: "點頭之交", ex: "I don't know Robert that well; we're just casual acquaintances.", target: "casual acquaintances" },
+  { id: 99, cat: "Family & Friends", phrase: "keep in touch / lose contact", zh: "保持聯絡／失去聯絡", ex: "We used to be close friends, so we must keep in touch after the semester ends.", target: "keep in touch", note: "Opposite: 'I lost contact with her after she moved abroad.'" },
+
+  // 10. Books & Study (p. 22-23, 28-29)
+  { id: 100, cat: "Books & Study", phrase: "engrossed / absorbed in a book", zh: "專注沉浸於書中", ex: "Jack was so engrossed in his book that he didn't hear me calling his name.", target: "engrossed in his book" },
+  { id: 101, cat: "Books & Study", phrase: "compulsive reading", zh: "讓人欲罷不能的讀物", ex: "Many people find biographies of famous stars compulsive reading.", target: "compulsive reading" },
+  { id: 102, cat: "Books & Study", phrase: "bedtime reading", zh: "睡前讀物", ex: "I always enjoyed horror stories as a kid, though my parents didn't think they made good bedtime reading.", target: "bedtime reading" },
+  { id: 103, cat: "Books & Study", phrase: "an easy read", zh: "輕鬆好消化的書", ex: "Detective stories are great for train journeys because they're an easy read.", target: "an easy read" },
+  { id: 104, cat: "Books & Study", phrase: "a page-turner", zh: "引人入勝、令人停不下來的好書", ex: "That new thriller is a real page-turner—you should download a sample today!", target: "a real page-turner" },
+  { id: 105, cat: "Books & Study", phrase: "hard to put it down", zh: "一翻開就愛不釋手", ex: "Once you begin this novel, it's hard to put it down.", target: "hard to put it down" },
+  { id: 106, cat: "Books & Study", phrase: "a first-class / deft plot", zh: "一流的情節／靈巧的敘事", ex: "This book combines a first-class plot with deeply moving writing.", target: "a first-class plot" },
+  { id: 107, cat: "Books & Study", phrase: "conduct a research project", zh: "進行研究專案", ex: "Our class conducted a research project into the history of our school.", target: "conducted a research project" },
+  { id: 108, cat: "Books & Study", phrase: "enroll in / take a course", zh: "報名修習課程", ex: "I decided to enroll in a course in creative writing this fall.", target: "enroll in a course", note: "US English: 'enroll in'; UK English: 'enroll on'." },
+  { id: 109, cat: "Books & Study", phrase: "study for a degree", zh: "攻讀學位", ex: "He moved to Canada to study for a degree in engineering.", target: "study for a degree" },
+  { id: 110, cat: "Books & Study", phrase: "give a lecture on", zh: "發表關於…的演講", ex: "Professor Jenkins gave a lecture on the American Civil War last Thursday.", target: "gave a lecture on" },
+  { id: 111, cat: "Books & Study", phrase: "be awarded a degree / obtain a diploma", zh: "獲頒學位／取得文憑", ex: "Jenny was awarded a degree in engineering last year.", target: "awarded a degree" },
+  { id: 112, cat: "Books & Study", phrase: "ace a test", zh: "考高分／輕鬆考過", ex: "Good preparation is needed to ace that certification test.", target: "ace that certification test" },
+  { id: 113, cat: "Books & Study", phrase: "pass with flying colors", zh: "以優異成績通過", ex: "I've studied really hard, so I believe I will pass my exam with flying colors.", target: "with flying colors" },
+
+  // 11. Tech & Internet (p. 31-32, 34-35)
+  { id: 114, cat: "Tech & Internet", phrase: "go online / connected to the Internet", zh: "上網／連上網路", ex: "I can't go online right now because I'm not connected to the Internet.", target: "connected to the Internet" },
+  { id: 115, cat: "Tech & Internet", phrase: "browse the web / access a website", zh: "瀏覽網頁／進入網站", ex: "I am trying to access my company's website to check the schedule.", target: "access my company's website" },
+  { id: 116, cat: "Tech & Internet", phrase: "hit reply / forward an email", zh: "點選回覆／轉寄郵件", ex: "I forwarded you the email yesterday before I left the office.", target: "forwarded you the email" },
+  { id: 117, cat: "Tech & Internet", phrase: "the email bounces", zh: "電子郵件被退信", ex: "Make sure you enter the right address, or the email will bounce.", target: "the email will bounce" },
+  { id: 118, cat: "Tech & Internet", phrase: "a hard copy / a soft copy", zh: "紙本副本／電子檔副本", ex: "Customers are only allowed to keep a soft copy of the contract, not a hard copy.", target: "a soft copy" },
+  { id: 119, cat: "Tech & Internet", phrase: "attach a file / send an attachment", zh: "附加檔案／寄送附件", ex: "Oops, I forgot to attach the file when I hit reply!", target: "attach the file" },
+  { id: 120, cat: "Tech & Internet", phrase: "navigate websites / kept up-to-date", zh: "瀏覽導覽網站／保持最新資訊", ex: "Good web design makes it easier for people to navigate websites and keeps information up-to-date.", target: "navigate websites" },
+  { id: 121, cat: "Tech & Internet", phrase: "on the rise / hack into", zh: "正在上升／駭入電腦", ex: "Computer crimes are on the rise as criminals get better at hacking into systems.", target: "on the rise" },
+
+  // 12. Job, Work & Career (p. 37-40)
+  { id: 122, cat: "Work & Career", phrase: "a fulfilling job", zh: "能實現個人抱負、有成就感的工作", ex: "Being a teacher or homemaker can be a fulfilling job when people value your work.", target: "a fulfilling job", wrong: "a fulfilling work ('work' is uncountable!)" },
+  { id: 123, cat: "Work & Career", phrase: "a demanding job", zh: "艱困吃力、要求高的工作", ex: "Teaching energetic kids all day can be a very demanding job.", target: "a very demanding job" },
+  { id: 124, cat: "Work & Career", phrase: "a steady job", zh: "穩定的工作", ex: "I'm not greedy; a steady job with decent pay is all I need right now.", target: "a steady job" },
+  { id: 125, cat: "Work & Career", phrase: "land a high-powered job", zh: "獲得極有權勢的高階工作", ex: "It is almost impossible to land a high-powered job straight out of college.", target: "land a high-powered job" },
+  { id: 126, cat: "Work & Career", phrase: "a permanent / temporary job", zh: "正職工作／臨時工作", ex: "I might apply for a temporary job before I enroll in graduate school this fall.", target: "a temporary job", wrong: "have a work (say: have a job)" },
+  { id: 127, cat: "Work & Career", phrase: "turn down a job offer", zh: "拒絕一份工作錄取通知", ex: "It was a dream position! I can't believe you turned down that job offer.", target: "turned down that job offer" },
+  { id: 128, cat: "Work & Career", phrase: "get fired (vs. be laid off)", zh: "被炒魷魚（個人因素）vs 被資遣（公司縮編）", ex: "Allen got fired for breaking company rules, whereas Sarah was laid off due to downsizing.", target: "was laid off", note: "Fired = fault/performance; Laid off = restructuring/downsizing." },
+  { id: 129, cat: "Work & Career", phrase: "carry out / supervise work", zh: "執行工作／監督工作", ex: "We need someone to supervise work on a daily basis to ensure quality.", target: "supervise work" },
+  { id: 130, cat: "Work & Career", phrase: "work closely with", zh: "與…密切合作", ex: "When I was an intern at the firm, I worked closely with Mia.", target: "worked closely with" },
+  { id: 131, cat: "Work & Career", phrase: "take on extra work", zh: "承擔額外的工作量", ex: "My manager asked if our team could take on extra work without burning out.", target: "take on extra work" },
+  { id: 132, cat: "Work & Career", phrase: "get off work", zh: "下班", ex: "I usually get off work at six in the evening.", target: "get off work" },
+  { id: 133, cat: "Work & Career", phrase: "ruin / wreck someone's career", zh: "毀掉某人的事業", ex: "The scandal pretty much ruined his career in politics.", target: "ruined his career" },
+  { id: 134, cat: "Work & Career", phrase: "at the height / peak of one's career", zh: "在事業巔峰", ex: "He was appointed regional CEO at the peak of his career.", target: "at the peak of his career" },
+  { id: 135, cat: "Work & Career", phrase: "climb the career ladder", zh: "在職場上步步高升", ex: "She worked tirelessly for ten years to climb the career ladder.", target: "climb the career ladder" },
+  { id: 136, cat: "Work & Career", phrase: "embark on a promising career", zh: "展開前途看好的事業", ex: "She is eager to finish college and embark on a promising career in teaching.", target: "embark on a promising career" },
+  { id: 137, cat: "Work & Career", phrase: "a lucrative career", zh: "獲利可觀、有賺頭的事業", ex: "Cybersecurity is a lucrative career today because it is an in-demand field.", target: "a lucrative career" },
+
+  // 13. Health & Sympathy (p. 42-45)
+  { id: 138, cat: "Health & Sickness", phrase: "going down with a cold", zh: "好像快感冒了", ex: "I think I'm going down with a cold—I've got a sore throat.", target: "going down with a cold" },
+  { id: 139, cat: "Health & Sickness", phrase: "feeling a bit achy / dizzy / faint", zh: "感覺全身痠痛／頭昏／頭暈", ex: "I'm feeling a bit achy and dizzy today, so I might stay in bed.", target: "feeling a bit achy" },
+  { id: 140, cat: "Health & Sickness", phrase: "a bit of a stomach bug", zh: "有點腸胃型病毒／肚子不舒服", ex: "I have a bit of a stomach bug, so I'm skipping lunch today.", target: "stomach bug" },
+  { id: 141, cat: "Health & Sickness", phrase: "a bit of a temperature", zh: "有點發燒", ex: "I think I've got a bit of a temperature—my forehead feels warm.", target: "a bit of a temperature" },
+  { id: 142, cat: "Health & Sickness", phrase: "a nagging pain", zh: "持續不消的隱隱作痛", ex: "I've got a nagging pain in my shoulder that won't go away.", target: "a nagging pain" },
+  { id: 143, cat: "Health & Sickness", phrase: "a splitting headache / migraine", zh: "頭痛欲裂／偏頭痛", ex: "I've got a splitting headache—I really hope it's not a migraine.", target: "a splitting headache" },
+  { id: 144, cat: "Health & Sickness", phrase: "there's a bug going around", zh: "最近有病毒正在流行", ex: "You look a little pale. Maybe you caught something—there's a bug going around.", target: "a bug going around" },
+  { id: 145, cat: "Health & Sickness", phrase: "have a lie-down", zh: "躺下來休息一下", ex: "You don't look very well. Why don't you go home and have a lie-down?", target: "have a lie-down" },
+  { id: 146, cat: "Health & Sickness", phrase: "contract a disease", zh: "染上／罹患傳染病", ex: "My uncle contracted malaria while he was traveling in Africa.", target: "contracted malaria" },
+  { id: 147, cat: "Health & Sickness", phrase: "develop a chronic illness", zh: "逐漸罹患（癌症、慢性病）", ex: "My father developed Alzheimer's disease in his late seventies.", target: "developed Alzheimer's disease" },
+  { id: 148, cat: "Health & Sickness", phrase: "suffer from asthma / an attack of hay fever", zh: "飽受氣喘之苦／花粉熱發作", ex: "Janice has suffered from asthma all her life and often gets attacks of hay fever.", target: "suffered from asthma" },
+  { id: 149, cat: "Health & Sickness", phrase: "sustain serious injuries", zh: "遭受重傷（正式新聞用語）", ex: "The cab driver sustained serious head injuries in the crash.", target: "sustained serious head injuries" },
+  { id: 150, cat: "Health & Sickness", phrase: "nursing a nasty cold", zh: "正在養病／休養重感冒", ex: "Doris is still nursing a nasty cold and won't be able to attend tonight.", target: "nursing a nasty cold" },
+
+  // 14. News & Global Problems (p. 47-48, 59, 61, 63-64)
+  { id: 151, cat: "News & Global Issues", phrase: "a news story breaks", zh: "新聞爆出來／報導出來", ex: "The movie star was out of the country when the story about her husband broke.", target: "the story about her husband broke" },
+  { id: 152, cat: "News & Global Issues", phrase: "news leaks out", zh: "消息走漏", ex: "Although the two celebrities kept it secret, news of their relationship soon leaked out.", target: "leaked out" },
+  { id: 153, cat: "News & Global Issues", phrase: "hit / make the headlines", zh: "登上／成為媒體頭條", ex: "The scandal is expected to hit the headlines tomorrow morning.", target: "hit the headlines" },
+  { id: 154, cat: "News & Global Issues", phrase: "run a story about / flick through", zh: "刊登一則報導／快速翻閱報紙", ex: "I flicked through the newspaper and saw they ran a story about the election.", target: "ran a story about" },
+  { id: 155, cat: "News & Global Issues", phrase: "newsworthy", zh: "值得報導的／有新聞價值的", ex: "Don't even bother calling that reporter—I don't think the story is newsworthy.", target: "newsworthy", note: "Remember: 'news' is uncountable (a piece of news)." },
+  { id: 156, cat: "News & Global Issues", phrase: "disturb the ecological balance", zh: "干擾生態平衡", ex: "We are disturbing the ecological balance everywhere, and this is an alarming sign.", target: "disturbing the ecological balance" },
+  { id: 157, cat: "News & Global Issues", phrase: "tackle pollution", zh: "著手解決污染問題", ex: "Governments need to tackle pollution before it is too late.", target: "tackle pollution" },
+  { id: 158, cat: "News & Global Issues", phrase: "cause irreparable damage", zh: "造成無法彌補的傷害", ex: "Exhaust fumes and the burning of fossil fuels are causing irreparable damage to our environment.", target: "irreparable damage" },
+  { id: 159, cat: "News & Global Issues", phrase: "live below the poverty line", zh: "生活在貧困線以下", ex: "While millions have escaped poverty, many people still live below the poverty line.", target: "live below the poverty line" },
+  { id: 160, cat: "News & Global Issues", phrase: "lift someone out of poverty", zh: "幫助某人脫貧", ex: "Education is one of the most effective ways to lift people out of poverty.", target: "lift people out of poverty" },
+  { id: 161, cat: "News & Global Issues", phrase: "widening gap between rich and poor", zh: "日益擴大的貧富差距", ex: "The widening gap between rich and poor is a major challenge in many countries.", target: "widening gap between rich and poor" },
+  { id: 162, cat: "News & Global Issues", phrase: "combat / alleviate / eradicate poverty", zh: "對抗／緩解／根除貧窮", ex: "Perhaps we cannot eradicate poverty altogether, but we can certainly alleviate it.", target: "alleviate it" },
+  { id: 163, cat: "News & Global Issues", phrase: "poverty breeds crime", zh: "貧窮助長犯罪", ex: "Social workers have long warned that extreme poverty breeds crime.", target: "breeds crime" },
+
+  // 15. Money & Time (p. 50, 52-54, 56-57)
+  { id: 164, cat: "Money & Time", phrase: "waste / squander money on", zh: "揮霍浪費金錢在…", ex: "David squandered all his savings on fancy sports cars.", target: "squandered all his savings on" },
+  { id: 165, cat: "Money & Time", phrase: "throw one's money around", zh: "亂花錢／揮金如土", ex: "If you keep throwing your money around like that, you won't have any left.", target: "throwing your money around" },
+  { id: 166, cat: "Money & Time", phrase: "prices hit rock-bottom / soar", zh: "價格跌到谷底／價格飛漲", ex: "Now is the time to buy a house because prices have hit rock-bottom.", target: "hit rock-bottom", note: "Opposite: 'Prices soared during the shortage.'" },
+  { id: 167, cat: "Money & Time", phrase: "reasonably priced", zh: "價格合理", ex: "I'll definitely go back—the staff are friendly and everything is reasonably priced.", target: "reasonably priced" },
+  { id: 168, cat: "Money & Time", phrase: "money is tight / in short supply", zh: "手頭很緊／資金短缺", ex: "I grew up in a family where money was always tight.", target: "money was always tight" },
+  { id: 169, cat: "Money & Time", phrase: "money is tied up in", zh: "資金都套牢／投入在…", ex: "I don't have much cash right now because all my money is tied up in stocks.", target: "tied up in stocks" },
+  { id: 170, cat: "Money & Time", phrase: "make a small fortune", zh: "小賺一筆", ex: "My dad made a small fortune selling street food near the stadium.", target: "made a small fortune" },
+  { id: 171, cat: "Money & Time", phrase: "money savvy", zh: "很懂理財的", ex: "Starting early helps young adults become more money savvy.", target: "money savvy" },
+  { id: 172, cat: "Money & Time", phrase: "break even", zh: "收支打平", ex: "Our startup was able to break even after only six months of operation.", target: "break even" },
+  { id: 173, cat: "Money & Time", phrase: "chip in money", zh: "大家湊錢／共同出錢", ex: "Everybody in our office chipped in some money to buy a wedding gift for our boss.", target: "chipped in" },
+  { id: 174, cat: "Money & Time", phrase: "foot the bill", zh: "買單／負擔費用", ex: "My sister offered to foot the bill for her daughter's university tuition.", target: "foot the bill" },
+  { id: 175, cat: "Money & Time", phrase: "bring home the bacon", zh: "賺錢養家", ex: "I've been working overtime all month to bring home the bacon for my family.", target: "bring home the bacon" },
+  { id: 176, cat: "Money & Time", phrase: "make time for", zh: "特別抽出時間給…", ex: "Even though my parents are busy, they always try to make time for me.", target: "make time for" },
+  { id: 177, cat: "Money & Time", phrase: "kill time", zh: "殺時間／打發時間", ex: "We got to the airport early, so we grabbed coffee to kill time.", target: "kill time" },
+  { id: 178, cat: "Money & Time", phrase: "take your time", zh: "慢慢來、不急", ex: "There's no need to hurry—you can take your time. We can wait.", target: "take your time" },
+  { id: 179, cat: "Money & Time", phrase: "have the time of one's life", zh: "度過人生最美好的時光", ex: "I had the time of my life traveling around Seattle last summer.", target: "had the time of my life" },
+  { id: 180, cat: "Money & Time", phrase: "run out of time", zh: "時間不夠／來不及", ex: "I didn't finish the last essay question because I ran out of time.", target: "ran out of time" },
+  { id: 181, cat: "Money & Time", phrase: "big time (spoken) / alarm goes off", zh: "非常／徹底（口語）；鬧鐘響", ex: "My alarm went off at six, and I regretted staying up late big time!", target: "alarm went off" },
+
+  // 16. Sound & Criticism (p. 67-68, 70-72)
+  { id: 182, cat: "Sound & Criticism", phrase: "deafening / ear-splitting sound", zh: "震耳欲聾的聲音", ex: "We heard the ear-splitting sound of a military aircraft flying low overhead.", target: "ear-splitting sound" },
+  { id: 183, cat: "Sound & Criticism", phrase: "excessive noise / background noise", zh: "過大噪音／背景雜音", ex: "I don't like open-plan offices because of the constant background noise.", target: "background noise", note: "'Noise' is uncountable here (no 'a' or '-s')." },
+  { id: 184, cat: "Sound & Criticism", phrase: "muffled sound", zh: "隱約／被悶住的聲音", ex: "When I arrived home, I could hear the muffled sound of music coming from the bedroom.", target: "muffled sound" },
+  { id: 185, cat: "Sound & Criticism", phrase: "roar of the traffic / blaring out", zh: "車水馬龍的轟隆聲／音樂大聲放送", ex: "I couldn't sleep with the constant roar of the traffic outside my window.", target: "roar of the traffic" },
+  { id: 186, cat: "Sound & Criticism", phrase: "a dull thud", zh: "重物落地的沉悶碰聲", ex: "The heavy box fell off the shelf onto the carpet with a dull thud.", target: "a dull thud" },
+  { id: 187, cat: "Sound & Criticism", phrase: "bone idle", zh: "懶散透頂的", ex: "He is bone idle and doesn't even mind being called a slacker.", target: "bone idle" },
+  { id: 188, cat: "Sound & Criticism", phrase: "have an attitude problem", zh: "態度很有問題、不配合", ex: "Jamie has an attitude problem, and we really need to talk to him about it.", target: "an attitude problem" },
+  { id: 189, cat: "Sound & Criticism", phrase: "pick a fight", zh: "故意找碴打架", ex: "Stay away from him when he's angry—he's ready to pick a fight at any opportunity.", target: "pick a fight" },
+  { id: 190, cat: "Sound & Criticism", phrase: "a disruptive influence", zh: "製造有害氣氛、愛搗亂的人", ex: "Dave was a disruptive influence who poisoned the atmosphere in the office.", target: "a disruptive influence" },
+  { id: 191, cat: "Sound & Criticism", phrase: "a dirty trick / nasty piece of work", zh: "惡毒伎倆／糟糕不可信的人", ex: "How could you? That was a really dirty trick to play on your friend.", target: "a really dirty trick" },
+  { id: 192, cat: "Sound & Criticism", phrase: "totally out of order", zh: "言行完全不得體、太過分", ex: "What you said and how you behaved in that workshop were totally out of order!", target: "totally out of order" },
+  { id: 193, cat: "Sound & Criticism", phrase: "wouldn't trust ... an inch", zh: "完全無法信任某人", ex: "Don't listen to Eva—I wouldn't trust her an inch!", target: "wouldn't trust her an inch" },
+  { id: 194, cat: "Sound & Criticism", phrase: "betray one's trust", zh: "背叛某人的信任", ex: "I'll never tell you a secret again; you totally betrayed my trust.", target: "betrayed my trust" },
+  { id: 195, cat: "Sound & Criticism", phrase: "cloud one's judgement", zh: "蒙蔽／影響某人的判斷力", ex: "Don't let your emotions cloud your judgement on this decision.", target: "cloud your judgement" },
+  { id: 196, cat: "Sound & Criticism", phrase: "minor niggles / glaring mistake", zh: "小抱怨／極其明顯的大錯", ex: "How did the editor manage to overlook such a glaring mistake?", target: "glaring mistake" },
+  { id: 197, cat: "Sound & Criticism", phrase: "constant nagging", zh: "喋喋不休、不斷抱怨碎念", ex: "He moved out because he couldn't stand the constant nagging.", target: "constant nagging" },
+  { id: 198, cat: "Sound & Criticism", phrase: "deep dissatisfaction", zh: "極度不滿", ex: "I am calling to express my deep dissatisfaction with the oven I bought yesterday.", target: "deep dissatisfaction", wrong: "strong dissatisfaction" }
+];
+
+// ============================================================
+// STATE MANAGEMENT
+// ============================================================
+let masteredIds = new Set(JSON.parse(localStorage.getItem("colloc_mastered_v1") || "[]"));
+let activeCat = "All";
+let statusFilter = "all";
+let filteredList = [...DATA];
+
+// Flashcard state
+let fcDeck = [...DATA];
+let fcIndex = 0;
+
+// Quiz state
+let qScore = 0;
+let qTotal = 0;
+let qStreak = 0;
+let currentQuizItem = null;
+let quizAnswered = false;
+
+// Speech state
+let availableVoices = [];
+
+// ============================================================
+// TEXT-TO-SPEECH (WEB SPEECH API)
+// ============================================================
+function initVoices() {
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("voiceSelect").innerHTML = "<option>TTS not supported</option>";
+    return;
+  }
+  const load = () => {
+    const all = speechSynthesis.getVoices();
+    const enVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+    availableVoices = enVoices.length ? enVoices : all;
+    const select = document.getElementById("voiceSelect");
+    select.innerHTML = "";
+    if (!availableVoices.length) {
+      select.innerHTML = "<option>Default System Voice</option>";
+      return;
+    }
+    // Prefer high-quality US/UK voices first
+    availableVoices.sort((a, b) => {
+      const score = v => (v.name.includes("Google") ? 4 : v.name.includes("Natural") || v.name.includes("Samantha") || v.name.includes("Daniel") ? 3 : 1) + (v.lang === "en-US" || v.lang === "en-GB" ? 2 : 0);
+      return score(b) - score(a);
+    });
+    availableVoices.forEach((v, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = `${v.name.replace(/Microsoft |Google /g, "")} (${v.lang})`;
+      select.appendChild(opt);
+    });
+  };
+  load();
+  speechSynthesis.onvoiceschanged = load;
+}
+
+function speakText(text, customRate = null) {
+  if (!("speechSynthesis" in window)) {
+    alert("Sorry, your browser does not support Text-to-Speech.");
+    return;
+  }
+  speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  const voiceIdx = document.getElementById("voiceSelect").value;
+  if (availableVoices[voiceIdx]) {
+    utter.voice = availableVoices[voiceIdx];
+    utter.lang = availableVoices[voiceIdx].lang;
+  } else {
+    utter.lang = "en-US";
+  }
+  utter.rate = customRate || parseFloat(document.getElementById("speedSelect").value) || 1.0;
+  speechSynthesis.speak(utter);
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function highlightTarget(sentence, target) {
+  if (!target) return sentence;
+  const re = new RegExp(`(${escapeRegExp(target)})`, "i");
+  return sentence.replace(re, `<span class="highlight">$1</span>`);
+}
+
+function blankTarget(sentence, target) {
+  if (!target) return sentence;
+  const re = new RegExp(escapeRegExp(target), "i");
+  return sentence.replace(re, `<span class="blank-pill">________</span>`);
+}
+
+function saveProgress() {
+  localStorage.setItem("colloc_mastered_v1", JSON.stringify([...masteredIds]));
+  updateProgressBar();
+}
+
+function updateProgressBar() {
+  const done = masteredIds.size;
+  const total = DATA.length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById("progressText").textContent = `Mastered: ${done} / ${total} (${pct}%)`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+}
+
+function resetProgress() {
+  if (!confirm("Reset all mastered progress?")) return;
+  masteredIds.clear();
+  saveProgress();
+  applyFilters();
+}
+
+function toggleMastered(id) {
+  if (masteredIds.has(id)) masteredIds.delete(id);
+  else masteredIds.add(id);
+  saveProgress();
+  renderStudy();
+  updateFcMasterButton();
+}
+
+// ============================================================
+// NAVIGATION & FILTERS
+// ============================================================
+function switchTab(tabName, btn) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById(`view-${tabName}`).classList.add("active");
+
+  document.getElementById("filterPanel").style.display = tabName === "guide" ? "none" : "block";
+
+  if (tabName === "flashcards") {
+    syncFlashcardDeck();
+    renderFlashcard();
+  } else if (tabName === "quiz") {
+    startNewQuizQuestion();
+  }
+}
+
+function buildCategoryPills() {
+  const cats = ["All", ...new Set(DATA.map(d => d.cat))];
+  const container = document.getElementById("catPills");
+  container.innerHTML = "";
+  cats.forEach(c => {
+    const count = c === "All" ? DATA.length : DATA.filter(d => d.cat === c).length;
+    const btn = document.createElement("button");
+    btn.className = "chip" + (c === activeCat ? " active" : "");
+    btn.textContent = `${c} (${count})`;
+    btn.onclick = () => {
+      activeCat = c;
+      document.querySelectorAll("#catPills .chip").forEach(x => x.classList.remove("active"));
+      btn.classList.add("active");
+      applyFilters();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function setStatusFilter(status, btn) {
+  statusFilter = status;
+  document.querySelectorAll(".status-filters .chip").forEach(x => x.classList.remove("active"));
+  btn.classList.add("active");
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  filteredList = DATA.filter(item => {
+    if (activeCat !== "All" && item.cat !== activeCat) return false;
+    if (statusFilter === "mastered" && !masteredIds.has(item.id)) return false;
+    if (statusFilter === "unmastered" && masteredIds.has(item.id)) return false;
+    if (statusFilter === "pitfalls" && !item.wrong) return false;
+    if (q) {
+      const hay = `${item.phrase} ${item.zh} ${item.ex} ${item.wrong || ""} ${item.cat}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  renderStudy();
+  syncFlashcardDeck();
+  if (document.getElementById("view-flashcards").classList.contains("active")) {
+    renderFlashcard();
+  }
+  if (document.getElementById("view-quiz").classList.contains("active")) {
+    startNewQuizQuestion();
+  }
+}
+
+// ============================================================
+// VIEW 1: STUDY GRID
+// ============================================================
+function renderStudy() {
+  const grid = document.getElementById("studyGrid");
+  if (!filteredList.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No matching collocations found. Try clearing your search or changing filters.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filteredList.map(item => {
+    const isM = masteredIds.has(item.id);
+    const safeEx = item.ex.replace(/'/g, "\\'");
+    const safePhrase = item.phrase.replace(/\(.*?\)/g, "").replace(/'/g, "\\'").trim();
+    return `
+      <div class="study-card ${isM ? "mastered" : ""}">
+        <div>
+          <div class="card-header">
+            <span class="cat-badge">${item.cat}</span>
+            <button class="master-btn ${isM ? "is-mastered" : ""}" onclick="toggleMastered(${item.id})">
+              ${isM ? "✓ Mastered" : "○ Mark Mastered"}
+            </button>
+          </div>
+          <div class="phrase-title">${item.phrase}</div>
+          <div class="phrase-zh">${item.zh}</div>
+          <div class="example-box">${highlightTarget(item.ex, item.target)}</div>
+          ${item.wrong ? `<div class="wrong-box">⚠️ <strong>Avoid / Contrast:</strong> ${item.wrong}</div>` : ""}
+          ${item.note ? `<div class="note-box">💡 ${item.note}</div>` : ""}
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-soft btn-sm" onclick="speakText('${safePhrase}')">🔊 Phrase</button>
+          <button class="btn btn-primary btn-sm" onclick="speakText('${safeEx}')">🔊 Sentence</button>
+          <button class="btn btn-outline btn-sm" onclick="speakText('${safeEx}', 0.75)">🐢 0.75x</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// ============================================================
+// VIEW 2: FLASHCARDS
+// ============================================================
+function syncFlashcardDeck() {
+  fcDeck = [...filteredList];
+  if (fcIndex >= fcDeck.length) fcIndex = 0;
+}
+
+function shuffleFlashcards() {
+  for (let i = fcDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+  }
+  fcIndex = 0;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const empty = document.getElementById("fcEmpty");
+  const area = document.getElementById("fcArea");
+  if (!fcDeck.length) {
+    empty.style.display = "block";
+    area.style.display = "none";
+    return;
+  }
+  empty.style.display = "none";
+  area.style.display = "block";
+
+  const cardEl = document.getElementById("fcCard");
+  cardEl.classList.remove("is-flipped");
+
+  const item = fcDeck[fcIndex];
+  const mode = document.getElementById("fcMode").value;
+  const counterText = `${fcIndex + 1} / ${fcDeck.length}`;
+
+  document.getElementById("fcFrontCat").textContent = item.cat;
+  document.getElementById("fcBackCat").textContent = item.cat;
+  document.getElementById("fcFrontCounter").textContent = counterText;
+  document.getElementById("fcBackCounter").textContent = counterText;
+
+  if (mode === "zh2en") {
+    document.getElementById("fcFrontMain").textContent = item.zh;
+    document.getElementById("fcFrontSub").innerHTML = item.wrong
+      ? `<span style="color:#b91c1c;font-size:0.88rem;">Hint: Avoid "${item.wrong}"</span>`
+      : "How do you say this naturally in English?";
+  } else if (mode === "cloze") {
+    document.getElementById("fcFrontMain").innerHTML = blankTarget(item.ex, item.target);
+    document.getElementById("fcFrontSub").textContent = `(${item.zh})`;
+  } else {
+    document.getElementById("fcFrontMain").textContent = item.phrase;
+    document.getElementById("fcFrontSub").textContent = "Say the meaning & make your own sentence out loud!";
+  }
+
+  document.getElementById("fcBackMain").textContent = item.phrase;
+  document.getElementById("fcBackEx").innerHTML = highlightTarget(item.ex, item.target);
+
+  let extraHtml = `<div style="color:var(--muted);margin-bottom:6px;">${item.zh}</div>`;
+  if (item.wrong) extraHtml += `<div style="color:#b91c1c;">⚠️ Avoid / Contrast: ${item.wrong}</div>`;
+  if (item.note) extraHtml += `<div style="color:#92400e;">💡 ${item.note}</div>`;
+  document.getElementById("fcBackExtra").innerHTML = extraHtml;
+
+  updateFcMasterButton();
+}
+
+function updateFcMasterButton() {
+  if (!fcDeck.length) return;
+  const item = fcDeck[fcIndex];
+  const btn = document.getElementById("fcMasterBtn");
+  if (masteredIds.has(item.id)) {
+    btn.textContent = "✓ Mastered (Click to Undo)";
+    btn.className = "btn btn-outline";
+  } else {
+    btn.textContent = "✓ Mark Mastered";
+    btn.className = "btn btn-success";
+  }
+}
+
+function flipFlashcard() {
+  if (!fcDeck.length) return;
+  const cardEl = document.getElementById("fcCard");
+  const willFlipToBack = !cardEl.classList.contains("is-flipped");
+  cardEl.classList.toggle("is-flipped");
+  if (willFlipToBack && document.getElementById("autoSpeakFlip").checked) {
+    speakText(fcDeck[fcIndex].ex);
+  }
+}
+
+function nextFlashcard() {
+  if (!fcDeck.length) return;
+  fcIndex = (fcIndex + 1) % fcDeck.length;
+  renderFlashcard();
+}
+
+function prevFlashcard() {
+  if (!fcDeck.length) return;
+  fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+  renderFlashcard();
+}
+
+function toggleCurrentCardMastered() {
+  if (!fcDeck.length) return;
+  toggleMastered(fcDeck[fcIndex].id);
+}
+
+function speakCurrentCard(type) {
+  if (!fcDeck.length) return;
+  const item = fcDeck[fcIndex];
+  if (type === "phrase") speakText(item.phrase.replace(/\(.*?\)/g, ""));
+  else if (type === "slow") speakText(item.ex, 0.75);
+  else speakText(item.ex);
+}
+
+// Keyboard shortcuts for Flashcards
+document.addEventListener("keydown", e => {
+  if (!document.getElementById("view-flashcards").classList.contains("active")) return;
+  if (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "SELECT") return;
+  if (e.code === "Space") { e.preventDefault(); flipFlashcard(); }
+  else if (e.code === "ArrowRight") { e.preventDefault(); nextFlashcard(); }
+  else if (e.code === "ArrowLeft") { e.preventDefault(); prevFlashcard(); }
+  else if (e.key.toLowerCase() === "s") { speakCurrentCard("ex"); }
+});
+
+// ============================================================
+// VIEW 3: INTERACTIVE QUIZ
+// ============================================================
+function startNewQuizQuestion() {
+  const mode = document.getElementById("quizType").value;
+  quizAnswered = false;
+  document.getElementById("qFeedback").className = "quiz-feedback";
+
+  let pool = filteredList.length >= 4 ? filteredList : DATA;
+  if (mode === "pitfall") {
+    const pitPool = pool.filter(d => d.wrong && !d.wrong.startsWith("Formal"));
+    pool = pitPool.length >= 2 ? pitPool : DATA.filter(d => d.wrong && !d.wrong.startsWith("Formal"));
+  }
+
+  // Avoid repeating same item consecutively if possible
+  let candidate;
+  let tries = 0;
+  do {
+    candidate = pool[Math.floor(Math.random() * pool.length)];
+    tries++;
+  } while (currentQuizItem && candidate.id === currentQuizItem.id && tries < 6);
+  currentQuizItem = candidate;
+
+  document.getElementById("qCat").textContent = currentQuizItem.cat;
+  const qEl = document.getElementById("qQuestion");
+  const zhEl = document.getElementById("qZh");
+  const optContainer = document.getElementById("qOptions");
+  const audioBtn = document.getElementById("qAudioBtn");
+
+  let options = [];
+
+  if (mode === "pitfall") {
+    // Pitfall Buster: pick the natural collocation vs common Chinglish traps
+    audioBtn.style.display = "none";
+    qEl.innerHTML = `Choose the <strong>natural English collocation</strong>:<br><span style="font-size:1.05rem;font-weight:500;">${blankTarget(currentQuizItem.ex, currentQuizItem.target)}</span>`;
+    zhEl.textContent = `意思：${currentQuizItem.zh}`;
+
+    const wrongChoices = currentQuizItem.wrong.split("/").map(s => s.replace(/\(.*?\)/g, "").trim()).filter(Boolean);
+    options.push({ text: currentQuizItem.target, isCorrect: true });
+    wrongChoices.forEach(w => options.push({ text: w, isCorrect: false }));
+
+    // Pad up to 4 options with tricky distractors from other items
+    const extraPool = DATA.filter(d => d.id !== currentQuizItem.id && d.target !== currentQuizItem.target);
+    while (options.length < 4 && extraPool.length) {
+      const pick = extraPool.splice(Math.floor(Math.random() * extraPool.length), 1)[0];
+      if (!options.some(o => o.text.toLowerCase() === pick.target.toLowerCase())) {
+        options.push({ text: pick.target, isCorrect: false });
+      }
+    }
+  } else {
+    // Cloze or Listening Cloze
+    if (mode === "listening") {
+      audioBtn.style.display = "inline-flex";
+      qEl.innerHTML = `🎧 Listen carefully and fill in the missing collocation:<br><span style="font-size:1.05rem;font-weight:500;">${blankTarget(currentQuizItem.ex, currentQuizItem.target)}</span>`;
+      zhEl.textContent = `提示：${currentQuizItem.zh}`;
+      setTimeout(() => speakText(currentQuizItem.ex), 250);
+    } else {
+      audioBtn.style.display = "none";
+      qEl.innerHTML = blankTarget(currentQuizItem.ex, currentQuizItem.target);
+      zhEl.textContent = `意思：${currentQuizItem.zh}`;
+    }
+
+    options.push({ text: currentQuizItem.target, isCorrect: true });
+
+    // Prefer same-category distractors first, then global distractors
+    const sameCat = DATA.filter(d => d.cat === currentQuizItem.cat && d.id !== currentQuizItem.id);
+    const otherCat = DATA.filter(d => d.cat !== currentQuizItem.cat);
+    const distractorSource = [...sameCat.sort(() => Math.random() - 0.5), ...otherCat.sort(() => Math.random() - 0.5)];
+
+    // If item has a known "wrong" trap, include it as a smart distractor!
+    if (currentQuizItem.wrong && !currentQuizItem.wrong.startsWith("Formal")) {
+      const trap = currentQuizItem.wrong.split("/")[0].replace(/\(.*?\)/g, "").trim();
+      if (trap && trap.length < 45 && trap.toLowerCase() !== currentQuizItem.target.toLowerCase()) {
+        options.push({ text: trap, isCorrect: false });
+      }
+    }
+
+    for (const d of distractorSource) {
+      if (options.length >= 4) break;
+      if (!options.some(o => o.text.toLowerCase() === d.target.toLowerCase())) {
+        options.push({ text: d.target, isCorrect: false });
+      }
+    }
+  }
+
+  // Shuffle options
+  options.sort(() => Math.random() - 0.5);
+
+  optContainer.innerHTML = "";
+  options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = opt.text;
+    btn.onclick = () => handleQuizAnswer(btn, opt.isCorrect, options);
+    optContainer.appendChild(btn);
+  });
+}
+
+function handleQuizAnswer(clickedBtn, isCorrect, allOptions) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  qTotal++;
+
+  const buttons = document.querySelectorAll("#qOptions .opt-btn");
+  buttons.forEach(b => {
+    b.disabled = true;
+    if (b.textContent === currentQuizItem.target) b.classList.add("correct");
+  });
+
+  const fb = document.getElementById("qFeedback");
+  const fbText = document.getElementById("qFeedbackText");
+  const fbDetail = document.getElementById("qFeedbackDetail");
+
+  if (isCorrect) {
+    qScore++;
+    qStreak++;
+    clickedBtn.classList.add("correct");
+    fb.className = "quiz-feedback show ok";
+    fbText.textContent = "🎉 Correct! Say the full sentence out loud once:";
+  } else {
+    qStreak = 0;
+    clickedBtn.classList.add("wrong");
+    fb.className = "quiz-feedback show err";
+    fbText.textContent = `❌ Not quite. The natural collocation is "${currentQuizItem.target}".`;
+  }
+
+  fbDetail.innerHTML = `
+    <div style="margin-bottom:4px;">${highlightTarget(currentQuizItem.ex, currentQuizItem.target)}</div>
+    ${currentQuizItem.wrong ? `<div style="font-size:0.84rem;opacity:0.9;">⚠️ Avoid / Contrast: ${currentQuizItem.wrong}</div>` : ""}
+    ${currentQuizItem.note ? `<div style="font-size:0.84rem;opacity:0.9;">💡 ${currentQuizItem.note}</div>` : ""}
+  `;
+
+  document.getElementById("qScore").textContent = qScore;
+  document.getElementById("qTotal").textContent = qTotal;
+  document.getElementById("qStreak").textContent = qStreak;
+
+  // Automatically speak the full correct sentence so the learner absorbs the sound
+  speakText(currentQuizItem.ex);
+}
+
+function playQuizAudio() {
+  if (currentQuizItem) speakText(currentQuizItem.ex);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+initVoices();
+buildCategoryPills();
+updateProgressBar();
+applyFilters();
+</script>
+</body>
+</html>
